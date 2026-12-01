@@ -1,112 +1,299 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyectos | Andrés Morán</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body class="projects-page">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos | Andrés Morán</title>
+  <meta name="description" content="Habilidades técnicas y proyectos de Andrés Morán: sistema web TIPI 3.0 con Java y Spring Boot, hackathon con Next.js, Docker, PHP e inteligencia artificial.">
+  <meta name="theme-color" content="#1F3A5F">
 
-    <header class="navbar">
-        <nav>
-            <ul class="nav-links">
-                <li><a href="index.html#sobre-mi">Sobre mí</a></li>
-                <li><a href="proyectos.html" style="color: var(--accent-color);">Proyectos</a></li>
-                <li><a href="cv.html">Currículum</a></li>
-            </ul>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:site_name" content="Andrés Morán | Portafolio">
+  <meta property="og:title" content="Proyectos | Andrés Morán">
+  <meta property="og:description" content="Proyectos full stack, de backend e inteligencia artificial, y las tecnologías que uso.">
+  <meta property="og:url" content="https://moranandres.github.io/andresmoran-portafolio/proyectos.html">
+  <meta property="og:image" content="https://moranandres.github.io/andresmoran-portafolio/imagenes/andres_moran_perfil.jpg">
+  <meta property="og:image:alt" content="Foto de perfil de Andrés Morán">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Tema: se aplica antes de pintar para evitar parpadeos -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add("js");
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html" aria-label="Andrés Morán, ir al inicio">AM</a>
+
+      <div class="site-header__actions">
+        <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Sobre mí</a></li>
+            <li><a class="site-nav__link" href="proyectos.html" aria-current="page">Proyectos</a></li>
+            <li><a class="site-nav__link" href="cv.html">Currículum</a></li>
+          </ul>
         </nav>
+
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema de color">
+          <svg class="theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <header class="page-header">
+      <div class="container">
+        <p class="section__eyebrow">Proyectos y habilidades</p>
+        <h1 class="page-header__title">Lo que he construido</h1>
+        <p class="page-header__intro">Una selección de proyectos académicos y personales, desde un sistema web full stack hasta modelos de inteligencia artificial, junto con las tecnologías que uso.</p>
+      </div>
     </header>
 
-    <main>
-        <section id="habilidades" class="content-section" style="padding-top: 100px;">
-            <h2 class="section-title">Habilidades Técnicas</h2>
-            
-            <div class="skills-grid">
-                <div class="skill-category card">
-                    <h3 class="card-title">Lenguajes de Programación</h3>
-                    <div class="tags-container">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">PHP</span>
-                        <span class="skill-tag">SQL</span>
-                    </div>
-                </div>
+    <!-- ===== Habilidades técnicas ===== -->
+    <section id="habilidades" class="section section--tight-top" aria-labelledby="habilidades-title">
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="section__eyebrow">01 — Stack</p>
+          <h2 id="habilidades-title" class="section__title">Habilidades técnicas</h2>
+        </header>
 
-                <div class="skill-category card">
-                    <h3 class="card-title">Bases de Datos</h3>
-                    <div class="tags-container">
-                        <span class="skill-tag">MySQL</span>
-                        <span class="skill-tag">MariaDB</span>
-                        <span class="skill-tag">Oracle</span>
-                    </div>
-                </div>
+        <div class="skills-grid">
+          <article class="card card--interactive reveal">
+            <h3 class="card__title">Lenguajes</h3>
+            <ul class="chip-list">
+              <li class="chip">Java</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">TypeScript</li>
+              <li class="chip">Python</li>
+              <li class="chip">PHP</li>
+              <li class="chip">SQL</li>
+              <li class="chip">HTML/CSS</li>
+              <li class="chip">C</li>
+            </ul>
+          </article>
 
-                <div class="skill-category card">
-                    <h3 class="card-title">Herramientas & Entornos</h3>
-                    <div class="tags-container">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Power BI</span>
-                        <span class="skill-tag">Android Studio</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+          <article class="card card--interactive reveal">
+            <h3 class="card__title">Frameworks y librerías</h3>
+            <ul class="chip-list">
+              <li class="chip">Spring Boot</li>
+              <li class="chip">React</li>
+              <li class="chip">Next.js</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">Bootstrap</li>
+              <li class="chip">Flask</li>
+            </ul>
+          </article>
 
-        <section id="proyectos" class="content-section bg-alt">
-            <h2 class="section-title">Proyectos Destacados</h2>
-            
-            <div class="projects-grid">
-                <div class="card project-card">
-                    <div>
-                        <h3 class="card-title">Microservicio Web con Docker</h3>
-                        <p class="card-subtitle">Python | Flask | Docker</p>
-                        <p class="card-text">Diseño y empaquetado de una aplicación web ligera mediante el microframework Flask. Creación del archivo Dockerfile para la contenerización del servicio, asegurando un entorno de despliegue estandarizado, altamente portable y libre de conflictos de dependencias.</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/moranandres" target="_blank" class="btn-secondary">Ver Código en GitHub →</a>
-                    </div>
-                </div>
+          <article class="card card--interactive reveal">
+            <h3 class="card__title">Desarrollo web</h3>
+            <ul class="chip-list">
+              <li class="chip">APIs REST</li>
+              <li class="chip">Autenticación JWT</li>
+              <li class="chip">Control de acceso por roles</li>
+              <li class="chip">CSP</li>
+              <li class="chip">Prevención de XSS</li>
+            </ul>
+          </article>
 
-                <div class="card project-card">
-                    <div>
-                        <h3 class="card-title">Modelo de Inteligencia Artificial</h3>
-                        <p class="card-subtitle">Python | Machine Learning</p>
-                        <p class="card-text">Desarrollo desde cero de un algoritmo de Perceptrón Simple para la evaluación y clasificación de compuertas lógicas (AND, NAND, OR). El proyecto incluye un análisis matemático práctico sobre la separabilidad lineal y la demostración de sus limitaciones frente al caso XOR.</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/moranandres" target="_blank" class="btn-secondary">Ver Código en GitHub →</a>
-                    </div>
-                </div>
+          <article class="card card--interactive reveal">
+            <h3 class="card__title">Bases de datos</h3>
+            <ul class="chip-list">
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">MySQL</li>
+              <li class="chip">MariaDB</li>
+              <li class="chip">Oracle</li>
+            </ul>
+          </article>
 
-                <div class="card project-card">
-                    <div>
-                        <h3 class="card-title">Sistema Backend de Gestión</h3>
-                        <p class="card-subtitle">PHP | MySQL | XAMPP</p>
-                        <p class="card-text">Programación de la lógica del lado del servidor para un sistema web de administración. Configuración de bases de datos relacionales locales y desarrollo de scripts para la conexión segura, consultas y renderizado dinámico de listados de usuarios en la interfaz.</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/moranandres" target="_blank" class="btn-secondary">Ver Código en GitHub →</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+          <article class="card card--interactive reveal">
+            <h3 class="card__title">Herramientas</h3>
+            <ul class="chip-list">
+              <li class="chip">Git</li>
+              <li class="chip">GitHub</li>
+              <li class="chip">Docker</li>
+              <li class="chip">Postman</li>
+              <li class="chip">VS Code</li>
+              <li class="chip">SonarQube</li>
+              <li class="chip">Android Studio</li>
+              <li class="chip">Power BI</li>
+            </ul>
+          </article>
 
-    <footer>
-        <p>&copy; 2026 Andrés Morán. Todos los derechos reservados.</p>
-        <div class="footer-links">
-            <a href="https://www.linkedin.com/in/andresm0ran/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i class="fab fa-linkedin"></i>
-            </a>
-            <a href="https://github.com/moranandres" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <i class="fab fa-github"></i>
-            </a>
+          <article class="card card--interactive reveal">
+            <h3 class="card__title">Otras áreas</h3>
+            <ul class="chip-list">
+              <li class="chip">Machine learning</li>
+              <li class="chip">Visión por computadora</li>
+              <li class="chip">TensorFlow/Keras</li>
+              <li class="chip">scikit-learn</li>
+              <li class="chip">OpenCV</li>
+              <li class="chip">Redes</li>
+            </ul>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
+    <!-- ===== Proyectos destacados ===== -->
+    <section id="proyectos" class="section section--alt" aria-labelledby="proyectos-title">
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="section__eyebrow">02 — Portafolio</p>
+          <h2 id="proyectos-title" class="section__title">Proyectos destacados</h2>
+        </header>
 
+        <!-- Proyecto principal -->
+        <article class="card project-feature reveal" aria-labelledby="proyecto-tipi">
+          <span class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m12 2 2.9 6.26 6.85.74-5.1 4.63 1.42 6.75L12 16.98l-6.07 3.4 1.42-6.75L2.25 9l6.85-.74z"/></svg>
+            Proyecto principal
+          </span>
+          <h3 id="proyecto-tipi" class="card__title">Sistema de información TIPI 3.0</h3>
+          <p class="card__meta">Proyecto de titulación · Prácticas preprofesionales</p>
+
+          <div class="project-feature__body">
+            <div>
+              <p class="card__text">Sistema web para gestionar clubes de robótica y programación de instituciones educativas fiscales, con backend REST y control de acceso por roles.</p>
+              <ul class="chip-list" aria-label="Tecnologías">
+                <li class="chip">Java</li>
+                <li class="chip">Spring Boot</li>
+                <li class="chip">PostgreSQL</li>
+                <li class="chip">HTML</li>
+                <li class="chip">CSS</li>
+                <li class="chip">JavaScript</li>
+                <li class="chip">Bootstrap</li>
+              </ul>
+              <div class="card__footer">
+                <a class="button button--primary" href="https://github.com/moranandres/tipi-clubes" target="_blank" rel="noopener noreferrer" aria-label="Ver código de TIPI 3.0 en GitHub (se abre en una pestaña nueva)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+                  Ver código
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p class="feature-list__title">Funciones</p>
+              <ul class="feature-list">
+                <li class="feature-list__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>API REST</li>
+                <li class="feature-list__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Autenticación JWT con revocación de sesiones</li>
+                <li class="feature-list__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Control de acceso por 5 roles con aislamiento de datos por institución</li>
+                <li class="feature-list__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Auditoría de cambios</li>
+                <li class="feature-list__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Recuperación de contraseña por correo</li>
+                <li class="feature-list__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Política de seguridad de contenido (CSP)</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Otros proyectos -->
+        <div class="project-grid">
+          <article class="card card--interactive reveal" aria-labelledby="proyecto-hackathon">
+            <h3 id="proyecto-hackathon" class="card__title">Hackathon de Desarrollo UPS 2026</h3>
+            <p class="card__meta">Equipo «Endurance» · Desarrollador frontend</p>
+            <ul class="chip-list" aria-label="Tecnologías">
+              <li class="chip">Next.js 15</li>
+              <li class="chip">React 19</li>
+              <li class="chip">TypeScript</li>
+            </ul>
+            <p class="card__text">En 48 horas desarrollé la interfaz de un sistema de procesamiento de transacciones por lotes para la empresa iRoute Solutions.</p>
+            <!-- COMPLETAR: enlace al repositorio si es público (botón "Ver código" oculto hasta entonces) -->
+          </article>
+
+          <article class="card card--interactive reveal" aria-labelledby="proyecto-docker">
+            <h3 id="proyecto-docker" class="card__title">Microservicio web con Docker</h3>
+            <ul class="chip-list" aria-label="Tecnologías">
+              <li class="chip">Python</li>
+              <li class="chip">Flask</li>
+              <li class="chip">Docker</li>
+            </ul>
+            <p class="card__text">Aplicación en Python y Flask contenerizada con un Dockerfile, para un despliegue portable y sin conflictos de dependencias.</p>
+            <!-- COMPLETAR: enlace al repositorio del microservicio con Docker (botón "Ver código" oculto hasta entonces) -->
+          </article>
+
+          <article class="card card--interactive reveal" aria-labelledby="proyecto-backend">
+            <h3 id="proyecto-backend" class="card__title">Sistema backend de gestión</h3>
+            <ul class="chip-list" aria-label="Tecnologías">
+              <li class="chip">PHP</li>
+              <li class="chip">MySQL</li>
+            </ul>
+            <p class="card__text">Lógica del servidor con PHP y MySQL, con base de datos relacional y listado dinámico de usuarios.</p>
+            <!-- COMPLETAR: enlace al repositorio del sistema backend de gestión (botón "Ver código" oculto hasta entonces) -->
+          </article>
+
+          <article class="card card--interactive reveal" aria-labelledby="proyecto-perceptron">
+            <h3 id="proyecto-perceptron" class="card__title">Modelo de inteligencia artificial</h3>
+            <ul class="chip-list" aria-label="Tecnologías">
+              <li class="chip">Python</li>
+              <li class="chip">Machine learning</li>
+            </ul>
+            <p class="card__text">Perceptrón simple programado desde cero en Python para clasificar compuertas lógicas (AND, NAND, OR), con análisis de separabilidad lineal y sus limitaciones frente a XOR.</p>
+            <!-- COMPLETAR: enlace al repositorio del perceptrón simple (botón "Ver código" oculto hasta entonces) -->
+          </article>
+
+          <article class="card card--interactive reveal" aria-labelledby="proyecto-cnn">
+            <h3 id="proyecto-cnn" class="card__title">Clasificación de imágenes con CNN</h3>
+            <ul class="chip-list" aria-label="Tecnologías">
+              <li class="chip">Python</li>
+              <li class="chip">TensorFlow</li>
+              <li class="chip">Keras</li>
+            </ul>
+            <p class="card__text">Clasificación de imágenes con redes neuronales convolucionales (CNN) usando TensorFlow/Keras.</p>
+            <!-- COMPLETAR: enlace al repositorio de clasificación de imágenes con CNN (botón "Ver código" oculto hasta entonces) -->
+            <!-- COMPLETAR: descripción ampliada (conjunto de datos y resultados) si quieres detallarla -->
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; 2026 Andrés Morán. Todos los derechos reservados.</p>
+      <ul class="social-list" aria-label="Contacto y redes">
+        <li>
+          <a class="social-list__link" href="https://github.com/moranandres" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Andrés Morán (se abre en una pestaña nueva)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-list__link" href="https://www.linkedin.com/in/andresmorandev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Andrés Morán (se abre en una pestaña nueva)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-list__link" href="mailto:andres.moran.dev@gmail.com" aria-label="Enviar un correo a andres.moran.dev@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,47 +1,123 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículum | Andrés Morán</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body class="cv-page">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currículum | Andrés Morán</title>
+  <meta name="description" content="Currículum de Andrés Morán, estudiante de Ingeniería en Ciencias de la Computación y desarrollador web full stack. Vista previa y descarga en PDF.">
+  <meta name="theme-color" content="#1F3A5F">
 
-    <header class="navbar">
-        <nav>
-            <ul class="nav-links">
-                <li><a href="index.html#sobre-mi">Sobre mí</a></li>
-                <li><a href="proyectos.html">Proyectos</a></li>
-                <li><a href="cv.html" style="color: var(--accent-color);">Currículum</a></li>
-            </ul>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:site_name" content="Andrés Morán | Portafolio">
+  <meta property="og:title" content="Currículum | Andrés Morán">
+  <meta property="og:description" content="Vista previa y descarga del CV de Andrés Morán en PDF.">
+  <meta property="og:url" content="https://moranandres.github.io/andresmoran-portafolio/cv.html">
+  <meta property="og:image" content="https://moranandres.github.io/andresmoran-portafolio/imagenes/andres_moran_perfil.jpg">
+  <meta property="og:image:alt" content="Foto de perfil de Andrés Morán">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Tema: se aplica antes de pintar para evitar parpadeos -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add("js");
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html" aria-label="Andrés Morán, ir al inicio">AM</a>
+
+      <div class="site-header__actions">
+        <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Sobre mí</a></li>
+            <li><a class="site-nav__link" href="proyectos.html">Proyectos</a></li>
+            <li><a class="site-nav__link" href="cv.html" aria-current="page">Currículum</a></li>
+          </ul>
         </nav>
+
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema de color">
+          <svg class="theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <header class="page-header page-header--center">
+      <div class="container">
+        <p class="section__eyebrow">Currículum</p>
+        <h1 class="page-header__title">Mi CV</h1>
+        <p class="page-header__intro">Formación, proyectos, habilidades y certificaciones en un solo documento.</p>
+      </div>
     </header>
 
-    <main class="cv-main">
-        <h2 class="cv-title">Mi Currículum</h2>
-        <div class="cv-viewer-container">
-            <img src="documentos/Andres_Moran_CV.jpg" alt="Curriculum Vitae de Andrés Morán" class="cv-viewer">
-            
-            <a href="documentos/Andres_Moran_CV.pdf" download="Andres_Moran_CV.pdf" class="btn-download-pdf">
-                <i class="fas fa-file-download" style="margin-right: 8px;"></i> Descargar PDF Interactivo
-            </a>
+    <section class="section section--tight-top" aria-label="Vista previa y descarga del currículum">
+      <div class="container cv-viewer">
+        <div class="cv-viewer__actions">
+          <a class="button button--primary" href="documentos/Andres_Moran_CV.pdf" download="Andres_Moran_CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Descargar CV en PDF
+          </a>
+          <a class="text-link" href="documentos/Andres_Moran_CV.pdf" target="_blank" rel="noopener noreferrer">
+            Abrir el PDF en una pestaña nueva
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+          </a>
         </div>
-    </main>
 
-    <footer>
-        <p>&copy; 2026 Andrés Morán. Todos los derechos reservados.</p>
-        <div class="footer-links">
-            <a href="https://www.linkedin.com/in/andresm0ran/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i class="fab fa-linkedin"></i>
-            </a>
-            <a href="https://github.com/moranandres" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <i class="fab fa-github"></i>
-            </a>
-        </div>
-    </footer>
+        <figure class="cv-viewer__frame">
+          <img class="cv-viewer__image" src="documentos/Andres_Moran_CV.jpg" alt="Vista previa del currículum de Andrés Morán. El contenido completo está en el PDF descargable." width="1241" height="1754" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; 2026 Andrés Morán. Todos los derechos reservados.</p>
+      <ul class="social-list" aria-label="Contacto y redes">
+        <li>
+          <a class="social-list__link" href="https://github.com/moranandres" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Andrés Morán (se abre en una pestaña nueva)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-list__link" href="https://www.linkedin.com/in/andresmorandev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Andrés Morán (se abre en una pestaña nueva)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-list__link" href="mailto:andres.moran.dev@gmail.com" aria-label="Enviar un correo a andres.moran.dev@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
