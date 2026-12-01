@@ -1061,6 +1061,46 @@ a:hover {
   letter-spacing: 0.06em;
 }
 
+.stack-groups {
+  display: grid;
+  gap: 12px;
+  margin-top: var(--space-3);
+}
+
+.stack-groups__row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-1) var(--space-2);
+}
+
+.stack-groups__label {
+  padding-top: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stack-groups dd {
+  margin: 0;
+}
+
+.stack-groups .chip-list {
+  margin-top: 0;
+}
+
+@media (max-width: 479px) {
+  .stack-groups__row {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-groups__label {
+    padding-top: 0;
+  }
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
